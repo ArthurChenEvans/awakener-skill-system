@@ -25,7 +25,14 @@ Four types. **Boons and Debuffs are merged into one type, Spell**, because they 
 | **Strike** | Attacks a body part at a range (Close or Far) |
 | **Guard** | Blocks Strikes this round |
 | **Shift** | Changes range, and makes your next Strike stronger |
-| **Spell** | Puts a condition on yourself (boon) or your opponent (hex) |
+| **Spell** | Puts a condition on yourself (a buff) or your opponent (a debuff) |
+
+Spells come in two kinds. Their tier names say how long the condition lasts (section 4):
+
+| Kind | Targets | Conditions it gives | Tier names |
+| --- | --- | --- | --- |
+| **Buff** | You | Braced, Focused | Boon → Blessing → Miracle |
+| **Debuff** | Your opponent | Exposed, Rooted, Dazed | Jinx → Hex → Curse |
 
 ### Counter matrix
 
@@ -72,7 +79,7 @@ There's no separate type chart. Effectiveness is already handled by **tag intera
 
 **Setup.** Both fighters start at Close. Each brings the 4 basic cards plus up to 4 learned active cards (fewer if their hippocampus is exhausted). Passives apply automatically.
 
-**Basic cards (everyone has these, they don't use slots):** Punch (Strike, Close, blunt, rated on Str), Block (Guard), Step (Shift), Catch Breath (Spell, boon: remove 3 strain).
+**Basic cards (everyone has these, they don't use slots):** Punch (Strike, Close, blunt, rated on Str), Block (Guard), Step (Shift), Catch Breath (buff Spell: remove 3 strain).
 
 **Each round:**
 1. Both pick a card (and a body part for Strikes) by DM.
@@ -88,13 +95,13 @@ There's no separate type chart. Effectiveness is already handled by **tag intera
 
 | Condition | Who has it | What it does | How the holder gets rid of it |
 | --- | --- | --- | --- |
-| Exposed | Hexed fighter | Defence −5 | Guard (you cover the gap) |
-| Rooted | Hexed fighter | Can't Shift | Land a Strike (you break free) |
-| Dazed | Hexed fighter | Every card costs +2 mind strain | Shift (distance clears your head) |
-| Braced | Boosted fighter | Defence +5 | Lost if a hex lands on you |
-| Focused | Boosted fighter | Attack +5 | Lost if you take any injury |
+| Exposed | Debuffed fighter | Defence −5 | Guard (you cover the gap) |
+| Rooted | Debuffed fighter | Can't Shift | Land a Strike (you break free) |
+| Dazed | Debuffed fighter | Every card costs +2 mind strain | Shift (distance clears your head) |
+| Braced | Buffed fighter | Defence +5 | Lost if a debuff lands on you |
+| Focused | Buffed fighter | Attack +5 | Lost if you take any injury |
 
-The same condition doesn't stack, it refreshes. Every hex has one answer the hexed player can pick, and every boon has one thing the opponent can do to break it, so no setup is unanswerable.
+The same condition doesn't stack, it refreshes. Every debuff has one answer the hexed player can pick, and every buff has one thing the opponent can do to break it, so no setup is unanswerable.
 
 **Keywords:**
 - Close / Far: the range a Strike works at
@@ -128,8 +135,8 @@ Some cards have one spend line, written as base effect, then the condition, then
 Read it as: the card always does the first part. If the condition is there when the card resolves, it's used up and the card does the bigger version instead. It's deterministic: either the condition is there or it isn't.
 
 Who you can spend from:
-- **Hexes on your opponent:** Exposed by Strikes, Rooted by Strikes, Dazed by Spells.
-- **Boons on yourself:** Braced by Guards, Focused by Strikes and Spells.
+- **Debuffs on your opponent:** Exposed by Strikes, Rooted by Strikes, Dazed by Spells.
+- **Buffs on yourself:** Braced by Guards, Focused by Strikes and Spells.
 
 Rules that stop the problems Wizard101's version had:
 - **Conditions are short.** At the lowest tier they last 1 round, so a setup has to be cashed in next round. Your opponent can see it, knows the big card is coming, and can answer it. That keeps setup as a mind-game instead of a guaranteed payoff.
@@ -153,8 +160,8 @@ You can turn a Mastered card into a passive. It leaves your active slots for goo
 | --- | --- | --- | --- | --- | --- |
 | Peak Human Strength | Heavy Blow | Strike, Close, blunt | Rated on Str `: spend Exposed --> +10 attack` | 2 body | Power: +2 to Close Strikes |
 | Peak Human Endurance | Grit | Guard | Block, and ignore pain penalties next round `: spend Braced --> the striker takes 3 recoil strain, not 1` | 1 body | Toughness: pain penalties halved |
-| Peak Human Recovery | Second Wind | Spell (boon) | Remove 4 strain `: spend Focused --> remove 4 strain and become Braced` | 1 mind | Healing: +2 to healing rating |
-| Peak Human Senses | Find the Gap | Spell (hex, Jinx) | Target becomes Exposed `: spend Dazed --> also Rooted` | 1 mind | Perception: Vital bonus against you is ignored |
+| Peak Human Recovery | Second Wind | Buff Spell (Boon) | Remove 4 strain `: spend Focused --> remove 4 strain and become Braced` | 1 mind | Healing: +2 to healing rating |
+| Peak Human Senses | Find the Gap | Debuff Spell (Jinx) | Target becomes Exposed `: spend Dazed --> also Rooted` | 1 mind | Perception: Vital bonus against you is ignored |
 | Peak Human Agility | Sidestep | Shift | Change range, and −3 to Strikes aimed at you this round `: spend Focused --> −8 instead` | 1 body | Footwork: −2 to every Strike aimed at you |
 
 The basic cards (Punch, Block, Step, Catch Breath) have no spend lines, so they stay simple.
