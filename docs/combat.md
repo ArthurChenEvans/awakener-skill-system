@@ -24,7 +24,7 @@ Four types. **Boons and Debuffs are merged into one type, Spell**, because they 
 | --- | --- |
 | **Strike** | Attacks a body part at a range (Close or Far) |
 | **Guard** | Blocks Strikes this round |
-| **Shift** | Changes range, and builds Momentum |
+| **Shift** | Changes range, and makes your next Strike stronger |
 | **Spell** | Puts a condition on yourself (boon) or your opponent (hex) |
 
 ### Counter matrix
@@ -45,7 +45,7 @@ What makes each cell true:
 - **Spell beats Guard:** Guard does nothing against Spells, so the guard's strain is wasted and the Spell lands.
 - **Spell beats Shift:** Spells target the person, not the place, so moving doesn't avoid them.
 - **Shift beats Strike (edge):** a Strike only hits at its own range. Shifting out of range makes it miss.
-- **Shift beats Guard (edge):** the shifter gains Momentum (+3 to their next Strike) while the guard wastes strain.
+- **Shift beats Guard (edge):** the shifter's next Strike gets +3 while the guard wastes strain.
 
 ### Nothing dominates
 
@@ -63,6 +63,7 @@ There's no separate type chart. Effectiveness is already handled by **tag intera
 | Ranges | 2 (Close, Far) |
 | Conditions | 5 |
 | Keywords | 6 |
+| Spend lines per card | 1 |
 | Numbers on a card | 4 at most (rating, strain, range, duration) |
 | Learned active cards in a fight | 4 (working memory) |
 | Passives that apply in a fight | 6 at most (one per category) |
@@ -76,27 +77,30 @@ There's no separate type chart. Effectiveness is already handled by **tag intera
 **Each round:**
 1. Both pick a card (and a body part for Strikes) by DM.
 2. Reveal.
-3. **Shift** resolves: change range if you chose to, gain Momentum.
+3. **Shift** resolves: change range if you chose to. Your next Strike gets +3.
 4. **Guard** goes up.
 5. **Strikes** resolve at the same time. A Strike only hits if its range matches the current range. Margin = attack rating − defence (Con or Endurance rating) − 5 if the target part is vital. Guard −10, conditions apply. Severity from margin: below −5 nothing, −5 to 4 minor, 5 to 14 major, 15 to 24 critical, 25+ lost. Recoil: striking into a Guard costs 1 body strain.
 6. **Spells** resolve, unless the caster was injured this round (interrupted).
 7. Pay strain for the card you used. Body cards strain the body, Spells strain the mind. Exhaustion follows the strain rules.
 8. Conditions tick down.
 
-**Conditions:**
-- Exposed: defence −5
-- Rooted: can't Shift
-- Dazed: mental strain +2 per card
-- Braced: defence +5
-- Focused: attack +5
+**Conditions** (one round at Jinx/Boon strength, see section 4):
 
-The same condition doesn't stack, it refreshes.
+| Condition | Who has it | What it does | How the holder gets rid of it |
+| --- | --- | --- | --- |
+| Exposed | Hexed fighter | Defence −5 | Guard (you cover the gap) |
+| Rooted | Hexed fighter | Can't Shift | Land a Strike (you break free) |
+| Dazed | Hexed fighter | Every card costs +2 mind strain | Shift (distance clears your head) |
+| Braced | Boosted fighter | Defence +5 | Lost if a hex lands on you |
+| Focused | Boosted fighter | Attack +5 | Lost if you take any injury |
+
+The same condition doesn't stack, it refreshes. Every hex has one answer the hexed player can pick, and every boon has one thing the opponent can do to break it, so no setup is unanswerable.
 
 **Keywords:**
 - Close / Far: the range a Strike works at
 - Interrupt: an injury cancels your Spell this round
 - Recoil: striking into a Guard costs 1 strain
-- Momentum: your next Strike gets +3
+- Spend: use up a condition for a card's bigger effect (section 4)
 - Vital: head, neck and heart get +5 defence
 
 **Winning:**
@@ -115,6 +119,26 @@ Spell strength names come from tier. A Spell's condition lasts longer as it evol
 
 Strain cost goes up by 1 per tier.
 
+### Spending conditions
+
+Some cards have one spend line, written as base effect, then the condition, then the bigger effect:
+
+`Close blunt Strike : spend Exposed --> +10 attack`
+
+Read it as: the card always does the first part. If the condition is there when the card resolves, it's used up and the card does the bigger version instead. It's deterministic: either the condition is there or it isn't.
+
+Who you can spend from:
+- **Hexes on your opponent:** Exposed by Strikes, Rooted by Strikes, Dazed by Spells.
+- **Boons on yourself:** Braced by Guards, Focused by Strikes and Spells.
+
+Rules that stop the problems Wizard101's version had:
+- **Conditions are short.** At the lowest tier they last 1 round, so a setup has to be cashed in next round. Your opponent can see it, knows the big card is coming, and can answer it. That keeps setup as a mind-game instead of a guaranteed payoff.
+- **Spending is always clearly better.** A spend line turns one condition into a clearly bigger effect, never one-for-one at a lower value.
+- **No stuns and no global wipes.** The harshest condition, Rooted, takes away one option, never your whole turn. No card clears every setup at once.
+- **Plain words.** "Spend" and the arrow notation, no jargon like "gambit" or "ramp".
+
+Spend payoffs scale with tier: +10 at Peak and Enhanced, +15 at Supernatural, +20 at Godly and up.
+
 ### Passives
 
 You can turn a Mastered card into a passive. It leaves your active slots for good, and its passive line applies automatically in every fight. This keeps the "mastered means automatic" idea. To keep it readable and stop power creep:
@@ -125,13 +149,17 @@ You can turn a Mastered card into a passive. It leaves your active slots for goo
 
 ### The five starters
 
-| Starter (wiki level) | Card | Type | Effect | Strain | Passive (Mastered) |
+| Starter (wiki level) | Card | Type | Card text | Strain | Passive (Mastered) |
 | --- | --- | --- | --- | --- | --- |
-| Peak Human Strength | Heavy Blow | Strike, Close, blunt | Rated on Str | 2 body | Power: +2 to Close Strikes |
-| Peak Human Endurance | Grit | Guard | Also ignore pain penalties next round | 1 body | Toughness: pain penalties halved |
-| Peak Human Recovery | Second Wind | Spell (boon) | Remove 4 strain and become Braced | 1 mind | Healing: +2 to healing rating |
-| Peak Human Senses | Find the Gap | Spell (hex, Jinx) | Target becomes Exposed | 1 mind | Perception: Vital bonus against you is ignored |
-| Peak Human Agility | Sidestep | Shift | Also −3 to Strikes aimed at you this round | 1 body | Footwork: −2 to every Strike aimed at you |
+| Peak Human Strength | Heavy Blow | Strike, Close, blunt | Rated on Str `: spend Exposed --> +10 attack` | 2 body | Power: +2 to Close Strikes |
+| Peak Human Endurance | Grit | Guard | Block, and ignore pain penalties next round `: spend Braced --> the striker takes 3 recoil strain, not 1` | 1 body | Toughness: pain penalties halved |
+| Peak Human Recovery | Second Wind | Spell (boon) | Remove 4 strain `: spend Focused --> remove 4 strain and become Braced` | 1 mind | Healing: +2 to healing rating |
+| Peak Human Senses | Find the Gap | Spell (hex, Jinx) | Target becomes Exposed `: spend Dazed --> also Rooted` | 1 mind | Perception: Vital bonus against you is ignored |
+| Peak Human Agility | Sidestep | Shift | Change range, and −3 to Strikes aimed at you this round `: spend Focused --> −8 instead` | 1 body | Footwork: −2 to every Strike aimed at you |
+
+The basic cards (Punch, Block, Step, Catch Breath) have no spend lines, so they stay simple.
+
+A quick example of the combos: Find the Gap makes your opponent Exposed. Next round Heavy Blow spends it for +10. Your opponent can see Exposed on themselves, so they might Guard (which also clears Exposed), and then you'd have been better off casting a Spell. That's the read.
 
 Evolutions follow the wiki levels, getting stronger and costing more strain each step:
 
@@ -182,6 +210,7 @@ The point is to check that no card, type or deck wins more than about 55 to 60% 
 - 4 basic cards always available, so the counter loop always exists even for a new character with one starter.
 - Passives: unlimited to own, but only one per category applies, and Strikes never become passive.
 - The −3 to +3 roll removed from combat. Monsters show intent before you pick.
+- Added spend lines (Wizard101 roshambo and gambits, in plain words), with one answer for every condition. Momentum is no longer a keyword, it's just part of Shift's text.
 
 ## Open questions
 
