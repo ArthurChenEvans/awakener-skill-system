@@ -27,7 +27,7 @@ Given I have no character, when I run `/awaken`, then:
 
 - A player, a Discord platform identity and a character are created in one transaction
 - The character gets one primitive power, picked at random from powers tagged as starter
-- All four capacities (Power, Endurance, Focus, Will) start at Peak 1
+- All four stats (Strength, Endurance, Focus, Will) start at Ordinary I
 - The bot replies with a status window showing the power and capacities
 
 | Field | Constraint |
@@ -114,7 +114,7 @@ unlike stat points I spend once and forget.
 Given a capacity reaches 20 in its tier, when its proficiency fills again, then:
 
 - The capacity moves to the next tier at value 1
-- Capacities set the ceiling: they gate skill tiers and feed every rating through capacity × skill expression (see [stats](stats.md))
+- Stats are bought with coins and only gate skills (see [stats](stats.md))
 
 #### 🔲 Empty / Null / Non-Existent Case
 
