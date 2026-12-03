@@ -27,8 +27,8 @@ Given I have no character, when I run `/awaken`, then:
 
 - A player, a Discord platform identity and a character are created in one transaction
 - The character gets one primitive power, picked at random from powers tagged as starter
-- All stats start at Peak 1
-- The bot replies with a status window showing the power and stats
+- All four capacities (Power, Endurance, Focus, Will) start at Peak 1
+- The bot replies with a status window showing the power and capacities
 
 | Field | Constraint |
 | --- | --- |
@@ -60,7 +60,7 @@ unlike systems where only XP totals matter.
 Given I have a character, when I do a daily, duel, explore or take damage, then:
 
 - An action log row is written with its type, severity and platform
-- The action adds proficiency to every power and stat linked to that action type
+- The action adds proficiency to every skill and capacity linked to that action type
 - Gain is multiplied by severity, so a near-death hit counts far more than a scratch
 
 #### 🔲 Empty / Null / Non-Existent Case
@@ -85,14 +85,14 @@ unlike random skill drops with no link to how I play.
 
 #### ✅ Happy Path
 
-Given my hidden proficiency in a power reaches its threshold, and my stats meet that power's requirements, then:
+Given my hidden proficiency in a power reaches its threshold, and my capacities meet that power's requirements, then:
 
 - The skill is added at the lowest rank, with acquired via set to proficiency
 - The bot announces it in the style of a system message
 
 #### 🔲 Empty / Null / Non-Existent Case
 
-Given my proficiency passes the threshold but a stat requirement is not met, then the skill stays locked and unlocks the moment the stat catches up.
+Given my proficiency passes the threshold but a capacity requirement is not met, then the skill stays locked and unlocks the moment the capacity catches up.
 
 #### 💥 Broken Case
 
@@ -102,31 +102,31 @@ Given the power was removed from the wiki, then no new unlocks happen for it and
 
 - Proficiency is never shown as a number, so players cannot farm to an exact threshold
 
-### 🃏 Raise stats and prestige
+### 🃏 Raise capacities and prestige
 
 As an awakened player,
-I want my stats to rise from what I do and prestige at 20,
+I want my capacities to rise from what I do and prestige at 20,
 so that I can move from Peak to Enhanced and beyond,
 unlike stat points I spend once and forget.
 
 #### ✅ Happy Path
 
-Given a stat reaches 20 in its tier, when its proficiency fills again, then:
+Given a capacity reaches 20 in its tier, when its proficiency fills again, then:
 
-- The stat moves to the next tier at value 1
-- Stats give no direct buffs, they only open skills whose requirement they meet
+- The capacity moves to the next tier at value 1
+- Capacities set the ceiling: they gate skill tiers and feed every rating through capacity × skill expression (see [stats](stats.md))
 
 #### 🔲 Empty / Null / Non-Existent Case
 
-Given a stat is at 20 in the highest tier, then proficiency stops building and the status window shows it as capped.
+Given a capacity is at 20 in the highest tier, then proficiency stops building and the status window shows it as capped.
 
 #### 💥 Broken Case
 
-Given a tier is missing from the tier table, then the stat stays at 20 and the error is logged for the admin.
+Given a tier is missing from the tier table, then the capacity stays at 20 and the error is logged for the admin.
 
 #### 🛡️ Abuse Case Protection
 
-- The same diminishing returns as skills apply to stat gains
+- The same diminishing returns as skills apply to capacity gains
 
 ### 🃏 Rank up skills through use
 
@@ -201,7 +201,7 @@ Given I click a button on an expired or someone else's offer, then the bot repli
 
 As an awakened player,
 I want to challenge another player, a monster or an event,
-so that my skills and stats decide the outcome,
+so that my skills and capacities decide the outcome,
 unlike chat games decided by a coin flip.
 
 #### ✅ Happy Path
@@ -224,13 +224,13 @@ Given I challenge myself, then the bot replies *"You can't duel yourself."*
 ### 🃏 View my status window
 
 As an awakened player,
-I want to see my stats, tiers and skills,
+I want to see my capacities, tiers and skills,
 so that I know what I have become,
 unlike guessing from past messages.
 
 #### ✅ Happy Path
 
-Given I run `/status`, then I see my character name, level, each stat with its tier and value, each skill with its rank, and current injuries. Hidden proficiency is not shown.
+Given I run `/status`, then I see my character name, level, each capacity with its tier and value, each skill with its rank and derived rating, and current injuries. Hidden proficiency is not shown.
 
 #### 🔲 Empty / Null / Non-Existent Case
 
@@ -274,7 +274,7 @@ Given the scrape is incomplete (no done flag in state.json), then the import ref
 ### 🃏 Tune powers and actions
 
 As the admin,
-I want to set tags, stat requirements, tiers and action gains,
+I want to set tags, capacity requirements, tiers and action gains,
 so that the game plays the way I design it,
 unlike raw wiki data with no game rules.
 

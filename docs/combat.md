@@ -79,14 +79,14 @@ There's no separate type chart. Effectiveness is already handled by **tag intera
 
 **Setup.** Both fighters start at Close. Each brings the 4 basic cards plus up to 4 learned active cards (fewer if their hippocampus is exhausted). Passives apply automatically.
 
-**Basic cards (everyone has these, they don't use slots):** Punch (Strike, Close, blunt, rated on Str), Block (Guard), Step (Shift), Catch Breath (buff Spell: remove 3 strain).
+**Basic cards (everyone has these, they don't use slots):** Punch (Strike, Close, blunt, rated on Power), Block (Guard), Step (Shift), Catch Breath (buff Spell: remove 3 strain).
 
 **Each round:**
 1. Both pick a card (and a body part for Strikes) by DM.
 2. Reveal.
 3. **Shift** resolves: change range if you chose to. Your next Strike gets +3.
 4. **Guard** goes up.
-5. **Strikes** resolve at the same time. A Strike only hits if its range matches the current range. Margin = attack rating − defence (Con or Endurance rating) − 5 if the target part is vital. Guard −10, conditions apply. Severity from margin: below −5 nothing, −5 to 4 minor, 5 to 14 major, 15 to 24 critical, 25+ lost. Recoil: striking into a Guard costs 1 body strain.
+5. **Strikes** resolve at the same time. A Strike only hits if its range matches the current range. Margin = attack rating − defence (Endurance rating, see [stats](stats.md)) − 5 if the target part is vital. Guard −10, conditions apply. Severity from margin: below −5 nothing, −5 to 4 minor, 5 to 14 major, 15 to 24 critical, 25+ lost. Recoil: striking into a Guard costs 1 body strain.
 6. **Spells** resolve, unless the caster was injured this round (interrupted).
 7. Pay strain for the card you used. Body cards strain the body, Spells strain the mind. Exhaustion follows the strain rules.
 8. Conditions tick down.
@@ -118,7 +118,7 @@ The same condition doesn't stack, it refreshes. Every debuff has one answer the 
 
 ## 4. Cards and evolution
 
-A card's **tier** is its evolution stage, following the wiki levels: Peak, Enhanced, Supernatural, Absolute. A card can never be a higher tier than the stat it's tied to, so stats keep gating skills. Its **rating** = 20 × tier index + the tied stat's value, plus the rank bonus (Novice 0, Intermediate 2, Advanced 4, Mastered 6).
+A card's **tier** is its evolution stage, following the wiki levels: Peak, Enhanced, Supernatural, Absolute. A card can never be a higher tier than its capacity, so capacities keep gating skills. Its **rating** = capacity rating × rank expression (Untrained 0.4, Novice 0.6, Intermediate 0.75, Advanced 0.9, Mastered 1.0), see [stats](stats.md).
 
 Spell strength names come from tier. A Spell's condition lasts longer as it evolves:
 - Debuffs: Jinx (Peak, Enhanced) lasts 1 round, Hex (Supernatural) 2 rounds, Curse (Godly and up) 3 rounds.
@@ -158,7 +158,7 @@ You can turn a Mastered card into a passive. It leaves your active slots for goo
 
 | Starter (wiki level) | Card | Type | Card text | Strain | Passive (Mastered) |
 | --- | --- | --- | --- | --- | --- |
-| Peak Human Strength | Heavy Blow | Strike, Close, blunt | Rated on Str `: spend Exposed --> +10 attack` | 2 body | Power: +2 to Close Strikes |
+| Peak Human Strength | Heavy Blow | Strike, Close, blunt | Rated on Power `: spend Exposed --> +10 attack` | 2 body | Power: +2 to Close Strikes |
 | Peak Human Endurance | Grit | Guard | Block, and ignore pain penalties next round `: spend Braced --> the striker takes 3 recoil strain, not 1` | 1 body | Toughness: pain penalties halved |
 | Peak Human Recovery | Second Wind | Buff Spell (Boon) | Remove 4 strain `: spend Focused --> remove 4 strain and become Braced` | 1 mind | Healing: +2 to healing rating |
 | Peak Human Senses | Find the Gap | Debuff Spell (Jinx) | Target becomes Exposed `: spend Dazed --> also Rooted` | 1 mind | Perception: Vital bonus against you is ignored |

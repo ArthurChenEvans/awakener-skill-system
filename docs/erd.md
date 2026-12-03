@@ -103,7 +103,7 @@ erDiagram
   }
   core_stat {
     int id PK
-    string code "str, con, int"
+    string code "power, endurance, focus, will"
   }
   core_power_stat_requirement {
     int pageid FK

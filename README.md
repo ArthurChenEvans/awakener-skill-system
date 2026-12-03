@@ -2,7 +2,7 @@
 
 A design/doc repo for an awakener skill system idea to use for games, websites, and bots. The first target is a Discord bot.
 
-Skills are learned by doing (Kumo desu ga, Slime Isekai, The Tutorial Is Too Hard style), stats gate which skills you can learn instead of giving direct buffs, and powers come from the [Superpower Wiki](https://powerlisting.fandom.com/) (content is CC BY-SA).
+Skills are learned by doing (Kumo desu ga, Slime Isekai, The Tutorial Is Too Hard style), four capacities (Power, Endurance, Focus, Will) set the ceiling and skills set how much of it you use, see [docs/stats.md](docs/stats.md), and powers come from the [Superpower Wiki](https://powerlisting.fandom.com/) (content is CC BY-SA).
 
 ## Docs
 

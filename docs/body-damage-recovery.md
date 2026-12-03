@@ -6,7 +6,7 @@ The point of the system is to feel as close to isekai / manhwa awakener systems 
 
 ## Starter powers
 
-Each starter is the Peak level of a wiki ability, and climbs Enhanced, Supernatural and beyond as its stat prestiges. In this system a starter either sets an attack's power or a body's defence or healing.
+Each starter is the Peak level of a wiki ability, and climbs Enhanced, Supernatural and beyond as its capacity prestiges (see [stats](stats.md)). In this system a starter either sets an attack's power or a body's defence or healing.
 
 | Power | In-game description | Role in damage |
 | --- | --- | --- |
@@ -109,7 +109,7 @@ Physical powers strain the body. Magic and psychic powers strain the mind, and m
 
 ### Body strain
 
-- Each physical power use adds its strain cost to the body pool, against a capacity of the character's Con rating
+- Each physical power use adds its strain cost to the body pool, against a capacity of the character's Endurance rating
 - Past 100% of capacity is minor exhaustion, past 150% major, past 200% critical, applied to the muscles the power used
 
 ### Mental strain
@@ -130,7 +130,7 @@ How strain is worked out:
 1. Each magic or psychic use has a complexity (1 for a simple effect, up to 5 for high-level work) and a tier
 2. Raw strain = complexity × (tier index + 1)
 3. Strain taken = raw strain × (1 − mitigation), where mitigation comes from the caster's mental skills and the rank of the power being used, capped at 80%
-4. Strain builds up in the mind pool, against a capacity of the Int or Wis rating the power needs. Past 100% gives minor exhaustion, past 150% major, past 200% critical
+4. Strain builds up in the mind pool, against a capacity of the character's Focus rating. Past 100% gives minor exhaustion, past 150% major, past 200% critical
 5. Which region takes it depends on the power: complex, sustained or high-level work hits the prefrontal cortex and hippocampus first, violent or fear-based powers hit the amygdala, and anything at critical spreads to the general cortex
 
 So a caster with weak mental skills using complex magic burns out fast, while a trained mind barely notices the same spell. Exhaustion stacks like any injury, and keeping on casting while exhausted is like never sleeping: it only gets worse until the caster rests.
@@ -167,8 +167,8 @@ A full tier gap is 20 points, so a tier above you is always a big deal.
 
 1. Attack = the attacking skill's rating, plus a rank bonus (Novice 0, Intermediate 2, Advanced 4, Mastered 6)
 2. Multiply the attack by the tag interaction between the damage type and any resistance the target has (Fire Resistance against burn ×0.5, for example)
-3. Defence = the target's Con rating, or its Endurance rating if that is higher
-4. Margin = attack − defence − a quarter of the target's Agility rating + a random roll from −3 to +3
+3. Defence = the target's Endurance rating
+4. Margin = attack − defence − a quarter of the target's agility (Power × footwork expression) + a random roll from −3 to +3
 5. Margin below −5 does nothing. −5 to 4 is minor, 5 to 14 major, 15 to 24 critical, and 25 or more lost (critical for types that cannot remove a part)
 6. Apply the injury, its function loss and pain, then work out recovery from the type's base hours and the target's healing factor
 
@@ -178,7 +178,7 @@ A throws a punch at Enhanced 1 (rating 21, Novice, blunt) and it lands on B's ar
 
 | | B | C |
 | --- | --- | --- |
-| Con | Peak 12 (rating 12) | Supernatural 2 (rating 42) |
+| Endurance | Peak 12 (rating 12) | Supernatural 2 (rating 42) |
 | Healing skill | None (factor 1) | Regeneration at Enhanced 2 (rating 22, factor 3.2) |
 | Margin | 21 − 12 = 9 | 21 − 42 = −21 |
 | Result | Major blunt injury to the arm, a fracture | Nothing |
