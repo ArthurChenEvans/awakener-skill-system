@@ -101,7 +101,7 @@ There's no separate type chart. Effectiveness is already handled by **tag intera
 | Braced | Buffed fighter | Defence +5 | Lost if a debuff lands on you |
 | Focused | Buffed fighter | Attack +5 | Lost if you take any injury |
 
-The same condition doesn't stack, it refreshes. Every debuff has one answer the hexed player can pick, and every buff has one thing the opponent can do to break it, so no setup is unanswerable.
+The same condition doesn't stack, it refreshes. Every debuff has one answer the debuffed player can pick, and every buff has one thing the opponent can do to break it, so no setup is unanswerable.
 
 **Keywords:**
 - Close / Far: the range a Strike works at
@@ -121,8 +121,8 @@ The same condition doesn't stack, it refreshes. Every debuff has one answer the 
 A card's **tier** is its evolution stage, following the wiki levels: Peak, Enhanced, Supernatural, Absolute. A card can never be a higher tier than the stat it's tied to, so stats keep gating skills. Its **rating** = 20 × tier index + the tied stat's value, plus the rank bonus (Novice 0, Intermediate 2, Advanced 4, Mastered 6).
 
 Spell strength names come from tier. A Spell's condition lasts longer as it evolves:
-- Hex: Jinx (Peak, Enhanced) lasts 1 round, Hex (Supernatural) 2 rounds, Curse (Godly and up) 3 rounds.
-- Boon: Boon, then Blessing, then Miracle, the same way.
+- Debuffs: Jinx (Peak, Enhanced) lasts 1 round, Hex (Supernatural) 2 rounds, Curse (Godly and up) 3 rounds.
+- Buffs: Boon, then Blessing, then Miracle, the same way.
 
 Strain cost goes up by 1 per tier.
 
