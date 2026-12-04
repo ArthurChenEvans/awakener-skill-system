@@ -11,6 +11,8 @@ Skills are learned by doing (Kumo desu ga, Slime Isekai, The Tutorial Is Too Har
 - [docs/combat.md](docs/combat.md): 1v1 combat, card types and counter loop, rules sheet, starter cards, sim plan
 - [docs/body-damage-recovery.md](docs/body-damage-recovery.md): body parts, damage types, severity, recovery, strain instead of mana, tiers and hit resolution
 
+- [docs/decisions.md](docs/decisions.md): decisions made along the way (two prefixes, collector rules, dropped ideas)
+
 ## Scripts
 
 - [scripts/fetch_powers.py](scripts/fetch_powers.py): downloads every Superpower Wiki article as wikitext through the MediaWiki API, resumable, standard library only
@@ -18,3 +20,4 @@ Skills are learned by doing (Kumo desu ga, Slime Isekai, The Tutorial Is Too Har
 ```bash
 python3 scripts/fetch_powers.py --out pages
 ```
+- `scripts/sim/`: combat balance sims (see its README)
