@@ -8,7 +8,7 @@ Skills are learned by doing (Kumo desu ga, Slime Isekai, The Tutorial Is Too Har
 
 - [docs/erd.md](docs/erd.md): database schema (wiki tables plus core game tables, one SQLite file)
 - [docs/user-requirements.md](docs/user-requirements.md): user stories and acceptance criteria for the Discord bot
-- [docs/combat.md](docs/combat.md): 1v1 combat, card types and counter loop, rules sheet, starter cards, sim plan
+- [docs/combat.md](docs/combat.md): 1v1 combat v2, the Strike/Guard/Spell triangle, loadout, conditions, strain and sim results
 - [docs/body-damage-recovery.md](docs/body-damage-recovery.md): body parts, damage types, severity, recovery, strain instead of mana, tiers and hit resolution
 
 - [docs/decisions.md](docs/decisions.md): decisions made along the way (two prefixes, collector rules, dropped ideas)
